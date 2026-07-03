@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - FORCE TELECOMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{inter:['Inter','ui-sans-serif','system-ui'],oswald:['Oswald','sans-serif']}}}}</script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#000;color:#fff;overflow-x:hidden}
+        .fp-logo{width:48px;height:48px;background:linear-gradient(135deg,#3b82f6,#2563eb);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;color:#fff;border:2px solid rgba(0,0,0,.3);box-shadow:0 4px 12px rgba(37,99,235,.4),inset 0 1px 0 rgba(255,255,255,.2);text-shadow:0 1px 3px rgba(0,0,0,.4);position:relative;overflow:hidden}
+        .fp-logo::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(to bottom,rgba(255,255,255,.15),transparent);border-radius:8px 8px 0 0}
+        @keyframes animationIn{0%{opacity:0;transform:translateY(30px);filter:blur(8px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+        @keyframes pulse-border{0%,100%{border-color:rgba(59,130,246,.2)}50%{border-color:rgba(59,130,246,.5)}}
+        .anim-in{animation:animationIn .8s ease-out both}.anim-in-1{animation-delay:.1s}.anim-in-2{animation-delay:.2s}.anim-in-3{animation-delay:.3s}
+        .nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#3b82f6;transition:width .3s ease}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#60a5fa}
+        .contact-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s}.contact-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+        .grid-bg{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+        .map-wrapper{position:relative;overflow:hidden;border-radius:1rem;border:1px solid rgba(255,255,255,.08)}
+        .map-wrapper::before{content:'';position:absolute;inset:0;border-radius:1rem;border:2px solid transparent;animation:pulse-border 3s ease-in-out infinite;pointer-events:none;z-index:2}
+        .map-wrapper iframe{display:block;border:0}
+        .map-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);z-index:1;pointer-events:none;border-radius:0 0 1rem 1rem}
+        .toast{transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.23,1,.32,1)}.toast.show{transform:translateY(0);opacity:1}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#090A0B}::-webkit-scrollbar-thumb{background:#3b82f6;border-radius:3px}
+        .mobile-menu{transform:translateX(100%);transition:transform .3s ease}.mobile-menu.open{transform:translateX(0)}
+    </style>
+</head>
+<body class="font-inter">
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="backdrop-filter:blur(12px);background:rgba(0,0,0,.8);border-bottom:1px solid rgba(255,255,255,.05)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="index.html" class="flex items-center gap-3 group"><div class="fp-logo group-hover:scale-110 transition-transform duration-300">FP</div><div class="hidden sm:block"><div class="font-oswald font-bold text-sm md:text-base tracking-wider uppercase">FORCE TELECOMS</div><div class="text-[9px] md:text-[10px] tracking-[.2em] uppercase text-blue-400 font-medium">L'Entreprise de l'Expertise</div></div></a>
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="index.html" class="nav-link text-sm font-medium tracking-wide uppercase text-slate-300">Accueil</a>
+                    <a href="services.html" class="nav-link text-sm font-medium tracking-wide uppercase text-slate-300">Services</a>
+                    <a href="blog.html" class="nav-link text-sm font-medium tracking-wide uppercase text-slate-300">Blog</a>
+                    <a href="formations.html" class="nav-link text-sm font-medium tracking-wide uppercase text-slate-300">Formations</a>
+                    <a href="a-propos.html" class="nav-link text-sm font-medium tracking-wide uppercase text-slate-300">À Propos</a>
+                    <a href="contact.html" class="nav-link active text-sm font-medium tracking-wide uppercase">Contact</a>
+                    <a href="https://wa.me/237698414093" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(37,99,235,.4)]">Devis Gratuit</a>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-white p-2"><iconify-icon icon="mdi:menu" width="28"></iconify-icon></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-black/95 border-l border-white/10 z-50 p-6 lg:hidden" style="backdrop-filter:blur(20px)">
+            <button onclick="toggleMobileMenu()" class="absolute top-5 right-5 text-white"><iconify-icon icon="mdi:close" width="28"></iconify-icon></button>
+            <div class="mt-16 flex flex-col gap-6">
+                <a href="index.html" class="text-lg font-medium tracking-wide uppercase text-slate-200 hover:text-blue-400 transition-colors">Accueil</a>
+                <a href="services.html" class="text-lg font-medium tracking-wide uppercase text-slate-200 hover:text-blue-400 transition-colors">Services</a>
+                <a href="blog.html" class="text-lg font-medium tracking-wide uppercase text-slate-200 hover:text-blue-400 transition-colors">Blog</a>
+                <a href="formations.html" class="text-lg font-medium tracking-wide uppercase text-slate-200 hover:text-blue-400 transition-colors">Formations</a>
+                <a href="a-propos.html" class="text-lg font-medium tracking-wide uppercase text-slate-200 hover:text-blue-400 transition-colors">À Propos</a>
+                <a href="contact.html" class="text-lg font-medium tracking-wide uppercase text-blue-400 hover:text-blue-300 transition-colors">Contact</a>
+                <div class="border-t border-white/10 pt-6 mt-2"><a href="https://wa.me/237698414093" target="_blank" class="block text-center bg-blue-600 text-white text-sm font-bold tracking-widest uppercase px-5 py-3 rounded-lg">Devis Gratuit</a></div>
+            </div>
+        </div>
+    </nav>
+    <div id="mobile-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+
+    <!-- CONTENU -->
+    <section class="pt-28 md:pt-36 pb-20 px-4 sm:px-6 lg:px-8 grid-bg">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-16 anim-in anim-in-1">
+                <span class="text-[10px] font-medium tracking-[.3em] uppercase text-blue-400">Parlons de votre projet</span>
+                <h1 class="font-oswald text-5xl md:text-7xl font-bold uppercase mt-3" style="letter-spacing:-.04em">Contactez-<span class="text-blue-400">Nous</span></h1>
+                <p class="text-neutral-400 mt-4 max-w-2xl mx-auto">Nous sommes disponibles pour répondre à toutes vos questions et vous accompagner dans vos projets technologiques.</p>
+            </div>
+
+
+            <!-- CARTE GOOGLE MAPS -->
+            <div class="mb-16 anim-in anim-in-2">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-lg bg-blue-600/10 border border-blue-500/20 flex items-center justify-center">
+                        <iconify-icon icon="mdi:map-marker" width="22" class="text-blue-400"></iconify-icon>
+                    </div>
+                    <div>
+                        <h2 class="font-oswald text-xl md:text-2xl font-bold uppercase tracking-tight">Notre <span class="text-blue-400">Localisation</span></h2>
+                    </div>
+                </div>
+                <div class="map-wrapper" style="height:400px">
+                    <iframe
+                        src="https://maps.google.com/maps?q=FORCE+TELECOMS&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="100%"
+                        style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(0.9) contrast(1.1);"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="map-overlay"></div>
+                </div>
+                <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2 text-sm text-neutral-400">
+                        <iconify-icon icon="mdi:map-marker-outline" width="16" class="text-blue-400"></iconify-icon>
+                        <span>Cameroun — Venez nous rendre visite</span>
+                    </div>
+                    <a href="https://maps.app.goo.gl/zvngUfsgnNRmVDGS6" target="_blank" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 font-medium transition-colors group">
+                        <iconify-icon icon="mdi:directions" width="18" class="group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+                        Ouvrir dans Google Maps
+                        <iconify-icon icon="mdi:open-in-new" width="14" class="opacity-50"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- GRILLE CONTACT -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 anim-in anim-in-3">
+
+                <!-- COORDONNÉES -->
+                <div>
+                    <h2 class="font-oswald text-2xl font-bold uppercase tracking-tight mb-8">Nos <span class="text-blue-400">Coordonnées</span></h2>
+
+                    <!-- WhatsApp Principal -->
+                    <a href="https://wa.me/237698414093" target="_blank" class="contact-card flex items-center gap-4 bg-green-600/5 border border-green-500/20 rounded-xl p-5 mb-4 group hover:bg-green-600/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-green-600/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="mdi:whatsapp" width="24" class="text-green-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-green-400 font-medium tracking-wider uppercase mb-0.5">WhatsApp (Principal)</div>
+                            <div class="text-white font-medium text-sm">+237 698 414 093</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="http://www.youtube.com/@forcetelecoms237" target="_blank" class="contact-card flex items-center gap-4 bg-red-600/5 border border-red-500/20 rounded-xl p-5 mb-4 group hover:bg-red-600/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-red-600/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="mdi:youtube" width="24" class="text-red-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-red-400 font-medium tracking-wider uppercase mb-0.5">Chaîne YouTube</div>
+                            <div class="text-white font-medium text-sm">@forcetelecoms237</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/forcetelecoms" target="_blank" class="contact-card flex items-center gap-4 bg-sky-600/5 border border-sky-500/20 rounded-xl p-5 mb-4 group hover:bg-sky-600/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-sky-600/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="mdi:telegram" width="24" class="text-sky-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-sky-400 font-medium tracking-wider uppercase mb-0.5">Canal Telegram</div>
+                            <div class="text-white font-medium text-sm">@forcetelecoms</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- WhatsApp Channel -->
+                    <a href="https://whatsapp.com/channel/0029VaKn3QcLSmbRnALJfe21" target="_blank" class="contact-card flex items-center gap-4 bg-green-600/5 border border-green-500/15 rounded-xl p-5 mb-4 group hover:bg-green-600/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-green-600/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="mdi:whatsapp" width="24" class="text-green-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-green-400 font-medium tracking-wider uppercase mb-0.5">Chaîne WhatsApp</div>
+                            <div class="text-white font-medium text-sm">FORCE TELECOMS Channel</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="http://www.facebook.com/@forcetelecoms237" target="_blank" class="contact-card flex items-center gap-4 bg-blue-600/5 border border-blue-500/20 rounded-xl p-5 mb-4 group hover:bg-blue-600/10 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="mdi:facebook" width="24" class="text-blue-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-blue-400 font-medium tracking-wider uppercase mb-0.5">Page Facebook</div>
+                            <div class="text-white font-medium text-sm">@forcetelecoms237</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a href="http://www.tiktok.com/@forcetelecoms00237" target="_blank" class="contact-card flex items-center gap-4 bg-white/[.02] border border-white/[.08] rounded-xl p-5 group hover:bg-white/[.05] transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="ic:baseline-tiktok" width="24" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-neutral-400 font-medium tracking-wider uppercase mb-0.5">TikTok</div>
+                            <div class="text-white font-medium text-sm">@forcetelecoms00237</div>
+                        </div>
+                        <iconify-icon icon="mdi:open-in-new" width="16" class="text-neutral-600 flex-shrink-0"></iconify-icon>
+                    </a>
+
+                    <!-- Localisation carte -->
+                    <div class="mt-6 flex items-center gap-4 bg-blue-600/5 border border-blue-500/15 rounded-xl p-5">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="mdi:map-marker" width="24" class="text-blue-400"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] text-blue-400 font-medium tracking-wider uppercase mb-0.5">Adresse</div>
+                            <div class="text-white font-medium text-sm">Cameroun</div>
+                            <a href="https://maps.app.goo.gl/zvngUfsgnNRmVDGS6" target="_blank" class="text-xs text-blue-400 hover:text-blue-300 transition-colors mt-0.5 inline-flex items-center gap-1">
+                                Voir sur la carte <iconify-icon icon="mdi:arrow-top-right" width="12"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULAIRE -->
+                <div>
+                    <h2 class="font-oswald text-2xl font-bold uppercase tracking-tight mb-8">Envoyez-nous un <span class="text-blue-400">Message</span></h2>
+                    <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="block text-xs font-medium tracking-wider uppercase text-neutral-400 mb-2">Nom Complet</label>
+                            <input type="text" required placeholder="Votre nom" class="w-full bg-white/[.03] border border-white/[.1] rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium tracking-wider uppercase text-neutral-400 mb-2">Email</label>
+                            <input type="email" required placeholder="votre@email.com" class="w-full bg-white/[.03] border border-white/[.1] rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium tracking-wider uppercase text-neutral-400 mb-2">Téléphone (WhatsApp)</label>
+                            <input type="tel" placeholder="+237 6XX XXX XXX" class="w-full bg-white/[.03] border border-white/[.1] rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium tracking-wider uppercase text-neutral-400 mb-2">Service Souhaité</label>
+                            <select class="w-full bg-white/[.03] border border-white/[.1] rounded-xl px-4 py-3.5 text-sm text-neutral-400 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-colors appearance-none" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path fill=%22%236b7280%22 d=%22M7 10l5 5 5-5z%22/></svg>');background-repeat:no-repeat;background-position:right 12px center">
+                                <option value="">Sélectionnez un service</option>
+                                <option>Sécurité Électronique</option>
+                                <option>Réseau Informatique</option>
+                                <option>Administration Serveurs</option>
+                                <option>Systèmes Embarqués</option>
+                                <option>Formation / Conseil</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium tracking-wider uppercase text-neutral-400 mb-2">Votre Message</label>
+                            <textarea required rows="4" placeholder="Décrivez votre projet ou votre besoin..." class="w-full bg-white/[.03] border border-white/[.1] rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold tracking-widest uppercase px-8 py-4 rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,.5)] flex items-center justify-center gap-2">
+                            <iconify-icon icon="mdi:send" width="18"></iconify-icon>
+                            Envoyer le Message
+                        </button>
+                    </form>
+
+                    <!-- Indication rapide -->
+                    <div class="mt-6 bg-yellow-500/5 border border-yellow-500/15 rounded-xl p-4 flex gap-3">
+                        <iconify-icon icon="mdi:lightning-bolt" width="20" class="text-yellow-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                        <div>
+                            <p class="text-xs text-yellow-300 font-medium mb-0.5">Réponse rapide</p>
+                            <p class="text-xs text-neutral-500 leading-relaxed">Pour une réponse immédiate, contactez-nous directement par <a href="https://wa.me/237698414093" target="_blank" class="text-green-400 hover:text-green-300 font-medium">WhatsApp</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/[.05] bg-[#090A0B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-3 mb-4"><div class="fp-logo">FP</div><div><div class="font-oswald font-bold text-sm tracking-wider uppercase">FORCE TELECOMS</div><div class="text-[9px] tracking-[.2em] uppercase text-blue-400 font-medium">L'Entreprise de l'Expertise</div></div></a>
+                    <p class="text-sm text-neutral-500 leading-relaxed max-w-md mb-6">Entreprise de télécommunications spécialisée dans la sécurité électronique, le réseau informatique et les télécommunications.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="http://www.youtube.com/@forcetelecoms237" target="_blank" class="w-9 h-9 rounded-lg bg-white/[.03] border border-white/[.08] flex items-center justify-center text-neutral-400 hover:text-red-400 hover:border-red-500/30 transition-all"><iconify-icon icon="mdi:youtube" width="18"></iconify-icon></a>
+                        <a href="https://t.me/forcetelecoms" target="_blank" class="w-9 h-9 rounded-lg bg-white/[.03] border border-white/[.08] flex items-center justify-center text-neutral-400 hover:text-sky-400 hover:border-sky-500/30 transition-all"><iconify-icon icon="mdi:telegram" width="18"></iconify-icon></a>
+                        <a href="https://whatsapp.com/channel/0029VaKn3QcLSmbRnALJfe21" target="_blank" class="w-9 h-9 rounded-lg bg-white/[.03] border border-white/[.08] flex items-center justify-center text-neutral-400 hover:text-green-400 hover:border-green-500/30 transition-all"><iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon></a>
+                        <a href="http://www.facebook.com/@forcetelecoms237" target="_blank" class="w-9 h-9 rounded-lg bg-white/[.03] border border-white/[.08] flex items-center justify-center text-neutral-400 hover:text-blue-400 hover:border-blue-500/30 transition-all"><iconify-icon icon="mdi:facebook" width="18"></iconify-icon></a>
+                        <a href="http://www.tiktok.com/@forcetelecoms00237" target="_blank" class="w-9 h-9 rounded-lg bg-white/[.03] border border-white/[.08] flex items-center justify-center text-neutral-400 hover:text-white hover:border-white/30 transition-all"><iconify-icon icon="ic:baseline-tiktok" width="18"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-[.2em] uppercase text-neutral-400 mb-5">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">Accueil</a></li>
+                        <li><a href="services.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">Services</a></li>
+                        <li><a href="blog.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">Blog</a></li>
+                        <li><a href="formations.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">Formations</a></li>
+                        <li><a href="a-propos.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">À Propos</a></li>
+                        <li><a href="contact.html" class="text-sm text-neutral-500 hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-[.2em] uppercase text-neutral-400 mb-5">Contact Direct</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://wa.me/237698414093" target="_blank" class="flex items-center gap-2 text-sm text-neutral-500 hover:text-green-400 transition-colors"><iconify-icon icon="mdi:whatsapp" width="16"></iconify-icon>+237 698 414 093</a></li>
+                        <li><a href="http://www.youtube.com/@forcetelecoms237" target="_blank" class="flex items-center gap-2 text-sm text-neutral-500 hover:text-red-400 transition-colors"><iconify-icon icon="mdi:youtube" width="16"></iconify-icon>YouTube</a></li>
+                        <li><a href="https://t.me/forcetelecoms" target="_blank" class="flex items-center gap-2 text-sm text-neutral-500 hover:text-sky-400 transition-colors"><iconify-icon icon="mdi:telegram" width="16"></iconify-icon>Telegram</a></li>
+                        <li><a href="https://maps.app.goo.gl/zvngUfsgnNRmVDGS6" target="_blank" class="flex items-center gap-2 text-sm text-neutral-500 hover:text-blue-400 transition-colors"><iconify-icon icon="mdi:map-marker" width="16"></iconify-icon>Localisation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/[.05] mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-neutral-600">© 2025 FORCE TELECOMS. Tous droits réservés.</p>
+                <p class="text-xs text-neutral-700">L'Entreprise de l'Expertise</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-50 bg-green-600/90 border border-green-500/30 text-white px-6 py-4 rounded-xl flex items-center gap-3 shadow-2xl" style="backdrop-filter:blur(12px)">
+        <iconify-icon icon="mdi:check-circle" width="22"></iconify-icon>
+        <div>
+            <div class="font-bold text-sm">Message envoyé !</div>
+            <div class="text-xs text-green-200">Nous vous répondrons rapidement.</div>
+        </div>
+    </div>
+
+
+    <script>
+    function toggleMobileMenu(){
+        const m=document.getElementById('mobile-menu'),o=document.getElementById('mobile-overlay');
+        m.classList.toggle('open');o.classList.toggle('hidden');
+        document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+    }
+    function handleFormSubmit(e){
+        e.preventDefault();
+        const toast=document.getElementById('toast');
+        toast.classList.add('show');
+        e.target.reset();
+        setTimeout(()=>toast.classList.remove('show'),4000);
+    }
+    window.addEventListener('scroll',()=>{
+        const n=document.getElementById('navbar');
+        n.style.background=window.pageYOffset>100?'rgba(0,0,0,.95)':'rgba(0,0,0,.8)';
+        n.style.borderBottomColor=window.pageYOffset>100?'rgba(255,255,255,.08)':'rgba(255,255,255,.05)';
+    });
+    </script>
+</body>
+</html>
